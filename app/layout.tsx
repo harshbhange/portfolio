@@ -40,7 +40,7 @@ export default function RootLayout({
       )}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col relative">
         <ThemeProvider>
           <Navbar />
           {children}

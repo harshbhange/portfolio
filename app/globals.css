@@ -2,6 +2,12 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+html {
+  scroll-behavior: smooth;
+}
+
+
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -137,3 +143,41 @@
 }
 
 
+
+
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: var(--background);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(120, 100, 255, 0.18), transparent 35%),
+    radial-gradient(ellipse at 70% 60%, rgba(80, 160, 255, 0.14), transparent 40%),
+    radial-gradient(ellipse at 50% 80%, rgba(180, 120, 255, 0.12), transparent 35%);
+
+  filter: blur(60px);
+  animation: silk-flow 18s ease-in-out infinite alternate;
+}
+
+@keyframes silk-flow {
+  0% {
+    transform: translate(-3%, -2%) rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: translate(3%, 2%) rotate(8deg) scale(1.08);
+  }
+
+  100% {
+    transform: translate(-2%, 4%) rotate(-6deg) scale(1.03);
+  }
+}
