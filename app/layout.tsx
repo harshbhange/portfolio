@@ -38,6 +38,7 @@ export default function RootLayout({
         robotoHeading.variable,
         geistMono.variable,
       )}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col relative">

@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import { authClient } from "@/lib/auth-client";
 
 const itemAnimation = {
     hidden: {
@@ -18,6 +19,7 @@ const itemAnimation = {
 };
 
 export default function Hero() {
+
     return (
         <section
             id="home"

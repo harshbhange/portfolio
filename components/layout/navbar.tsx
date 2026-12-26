@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import UserBtn from "./user-btn";
 import ThemeToggle from "./theme-toggle";
 
 const navLinks = [
@@ -133,7 +134,6 @@ export default function Navbar() {
                 {/* Theme Toggle and Mobile Menu Button */}
                 <div className="flex items-center gap-3">
                     <ThemeToggle />
-
                     <button
                         onClick={() => setIsOpen((prev) => !prev)}
                         className="relative flex size-9 items-center justify-center rounded-full transition-colors hover:bg-accent md:hidden"
@@ -154,6 +154,10 @@ export default function Navbar() {
                             </motion.span>
                         </AnimatePresence>
                     </button>
+
+                    {(pathname === "/blog" || pathname.startsWith("/blog/")) && (
+                        <UserBtn />
+                    )}
                 </div>
             </nav>
         </header>
