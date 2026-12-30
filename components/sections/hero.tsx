@@ -98,7 +98,7 @@ export default function Hero() {
           className="flex flex-wrap items-center gap-4 pt-3"
         >
           <Link
-            href="/projects"
+            href="/#projects"
             className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all hover:scale-105 hover:opacity-90 active:scale-95"
           >
             View Projects
@@ -106,7 +106,7 @@ export default function Hero() {
           </Link>
 
           <Link
-            href="/contact"
+            href="/#contact"
             className="hover:bg-accent rounded-full border px-6 py-3 text-sm font-medium transition-colors hover:scale-105 active:scale-95"
           >
             Contact Me
