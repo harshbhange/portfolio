@@ -26,7 +26,6 @@ type NavbarProps = {
 
 export default function NavbarClient({ isAdmin }: NavbarProps) {
 
-  console.log(isAdmin)
 
   const blogLinks = [
     { name: "All Blogs", href: "/blog" },
