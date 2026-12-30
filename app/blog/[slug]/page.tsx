@@ -3,6 +3,7 @@ import { getPostBySlug } from "../actions";
 import { notFound, redirect } from "next/navigation";
 import type { Value } from "platejs";
 import PageContainer from "@/components/layout/page-container";
+import Image from "next/image";
 type Props = {
   params: Promise<{ slug: string }>;
 };
@@ -35,7 +36,7 @@ export default async function BlogPostPage({ params }: Props) {
       <article>
         <header className="mb-10 space-y-5">
           {post.coverImage && (
-            <img
+            <Image
               src={post.coverImage}
               alt={post.title}
               className="h-72 w-full rounded-2xl object-cover"

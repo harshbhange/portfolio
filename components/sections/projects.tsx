@@ -63,7 +63,7 @@ export default function Projects() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl"
         >
-          Projects I've built.
+          Projects I&apos;ve built.
         </motion.h2>
 
         <motion.p
@@ -74,7 +74,7 @@ export default function Projects() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-muted-foreground mb-12 max-w-2xl"
         >
-          Here are some of the projects I've worked on while learning and
+          Here are some of the projects I&apos;ve worked on while learning and
           exploring web development.
         </motion.p>
 

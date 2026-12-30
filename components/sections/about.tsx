@@ -47,11 +47,11 @@ export default function About() {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="text-muted-foreground max-w-3xl text-base leading-relaxed sm:text-lg"
         >
-          I'm an aspiring full-stack developer who enjoys building modern web
-          applications and exploring how things work behind the scenes. I've
-          been learning frontend and backend technologies through hands-on
-          projects, constantly improving my skills and turning ideas into
-          working applications.
+          I&apos;m an aspiring full-stack developer who enjoys building modern
+          web applications and exploring how things work behind the scenes.
+          I&apos;ve been learning frontend and backend technologies through
+          hands-on projects, constantly improving my skills and turning ideas
+          into working applications.
         </motion.p>
 
         <motion.div

@@ -35,7 +35,6 @@ export async function checkAdmin() {
       },
     });
 
-
     return !!admin;
   } catch (error) {
     console.error("Check admin error:", error);
@@ -57,14 +56,14 @@ export async function createPost(data: CreatePostInput) {
       };
     }
 
-    //check if user is admin 
+    //check if user is admin
 
     const isUserIsAdmin = await prisma.user.findFirst({
       where: {
         id: session.user.id,
-        admin: true
-      }
-    })
+        admin: true,
+      },
+    });
     if (isUserIsAdmin) {
       // 2. Validate input
       const title = data.title?.trim();
@@ -114,7 +113,6 @@ export async function createPost(data: CreatePostInput) {
         message: "Blog created successfully!",
         post,
       };
-
     }
     return {
       success: false,

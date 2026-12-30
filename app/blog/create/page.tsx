@@ -1,13 +1,7 @@
 import CreatePostForm from "@/components/blog/create-post-form";
 import PageContainer from "@/components/layout/page-container";
 import BlogHeader from "@/components/sections/blog/blog-header";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 
 export default function CreatePostPage() {
   return (

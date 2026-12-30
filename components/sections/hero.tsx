@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { authClient } from "@/lib/auth-client";
 
 const itemAnimation = {
   hidden: {
@@ -53,7 +52,7 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="text-muted-foreground text-sm font-medium tracking-wide"
         >
-          👋 Hello, I'm
+          👋 Hello, I&apos;m
         </motion.p>
 
         {/* Name */}

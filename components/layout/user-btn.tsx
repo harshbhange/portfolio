@@ -29,8 +29,6 @@ export default function UserBtn() {
 
   const isLoggedIn = !!session?.user;
 
-
-
   const handleLogout = async () => {
     await authClient.signOut({
       fetchOptions: {

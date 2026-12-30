@@ -38,7 +38,7 @@ export default function Contact() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl"
         >
-          Let's work together.
+          Let&apos;s work together.
         </motion.h2>
 
         <motion.p

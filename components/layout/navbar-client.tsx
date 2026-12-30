@@ -19,21 +19,18 @@ const portfolioLinks = [
   { name: "Blog", href: "/blog" },
 ];
 
-
 type NavbarProps = {
   isAdmin: boolean;
 };
 
 export default function NavbarClient({ isAdmin }: NavbarProps) {
-
-
   const blogLinks = [
     { name: "All Blogs", href: "/blog" },
     ...(isAdmin
       ? [
-        { name: "My Posts", href: "/blog/my-posts" },
-        { name: "Write", href: "/blog/create" },
-      ]
+          { name: "My Posts", href: "/blog/my-posts" },
+          { name: "Write", href: "/blog/create" },
+        ]
       : []),
   ];
   const pathname = usePathname();
@@ -45,9 +42,9 @@ export default function NavbarClient({ isAdmin }: NavbarProps) {
 
   const navLinks = isBlogRoute ? blogLinks : portfolioLinks;
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+  // useEffect(() => {
+  //   setIsOpen(false);
+  // }, [pathname]);
 
   // Detect active homepage section
   useEffect(() => {

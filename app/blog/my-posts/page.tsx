@@ -12,7 +12,7 @@ export default async function MyPostsPage() {
   }
 
   return (
-    <PageContainer >
+    <PageContainer>
       <BlogHeader mainTitle="My Posts" />
       {result.posts.length === 0 ? (
         <BlogHeader subTitle="You haven't created any posts yet." />

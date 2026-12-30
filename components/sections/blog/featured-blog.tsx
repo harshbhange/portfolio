@@ -13,8 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
 
 type FeaturedBlogCardProps = {
   title: string;

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
 import { getPosts } from "./actions";
 import BlogHeader from "@/components/sections/blog/blog-header";
@@ -12,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import PageContainer from "@/components/layout/page-container";
+import Image from "next/image";
 
 export default async function BlogPage() {
   const result = await getPosts();
@@ -30,7 +30,7 @@ export default async function BlogPage() {
           <Link key={post.id} href={`/blog/${post.slug}`} className="group">
             <Card className="group-hover:border-primary/50 h-full transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
               {post.coverImage && (
-                <img
+                <Image
                   src={post.coverImage}
                   alt={post.title}
                   className="h-48 w-full rounded-t-xl object-cover"
