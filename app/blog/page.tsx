@@ -1,52 +1,70 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+
+import { getPosts } from "./actions";
 import BlogHeader from "@/components/sections/blog/blog-header";
-import FeaturedBlogCard from "@/components/sections/blog/featured-blog";
-import LatestBlogs from "@/components/sections/blog/latest-blogs";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import PageContainer from "@/components/layout/page-container";
 
+export default async function BlogPage() {
+  const result = await getPosts();
 
-const posts = [
-    {
-        title: "Understanding React Hooks",
-        description:
-            "A beginner-friendly guide to understanding useState, useEffect and how React Hooks work.",
-        category: "React",
-        date: "Dec 20, 2026",
-        readTime: "5 min read",
-        slug: "understanding-react-hooks",
-    },
-    {
-        title: "My Journey Into Full-Stack Development",
-        description:
-            "How I started learning web development, the technologies I explored and the projects I built.",
-        category: "Journey",
-        date: "Dec 15, 2026",
-        readTime: "4 min read",
-        slug: "my-fullstack-journey",
-    },
-    {
-        title: "Why TypeScript Makes Development Better",
-        description:
-            "Exploring how TypeScript helps write safer, cleaner and more maintainable code.",
-        category: "TypeScript",
-        date: "Dec 10, 2026",
-        readTime: "6 min read",
-        slug: "why-typescript",
-    },
-];
+  return (
+    <PageContainer>
+      <BlogHeader
+        description="Thoughts, tutorials, experiences and things I'm learning throughout my
+        journey as a developer."
+        mainTitle="Blog & Articles."
+        subTitle="My Thoughts"
+      />
 
-export default function BlogPage() {
-    const [featuredPost, ...latestPosts] = posts;
+      <section className="grid gap-6 sm:grid-cols-2">
+        {result.posts.map((post) => (
+          <Link key={post.id} href={`/blog/${post.slug}`} className="group">
+            <Card className="group-hover:border-primary/50 h-full transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
+              {post.coverImage && (
+                <img
+                  src={post.coverImage}
+                  alt={post.title}
+                  className="h-48 w-full rounded-t-xl object-cover"
+                />
+              )}
 
+              <CardHeader>
+                <div className="mb-2">
+                  <Badge variant="secondary">Article</Badge>
+                </div>
 
+                <CardTitle className="group-hover:text-primary transition-colors">
+                  {post.title}
+                </CardTitle>
 
-    return (
-        <main className="mx-auto max-w-5xl px-6 py-24">
-            <BlogHeader />
+                <CardDescription>{post.description}</CardDescription>
+              </CardHeader>
 
-            <section className="mb-20">
-                <FeaturedBlogCard {...featuredPost} />
-            </section>
+              <CardContent>
+                <p className="text-muted-foreground text-xs">
+                  By {post.author.name} ·{" "}
+                  {new Date(post.createdAt).toLocaleDateString()}
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
+      </section>
 
-            <LatestBlogs posts={latestPosts} />
-        </main>
-    );
+      {result.posts.length === 0 && (
+        <p className="text-muted-foreground py-16 text-center">
+          No published articles yet.
+        </p>
+      )}
+    </PageContainer>
+  );
 }

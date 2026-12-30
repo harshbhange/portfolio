@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
+import Footer from "@/components/sections/footer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,12 +23,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Harsh | Portfolio",
-  description: "Personal portfolio showcasing my projects and development journey.",
+  description:
+    "Personal portfolio showcasing my projects and development journey.",
 };
 
-export default function RootLayout({
-  children,
-}: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -36,15 +36,16 @@ export default function RootLayout({
         "antialiased",
         inter.variable,
         robotoHeading.variable,
-        geistMono.variable,
+        geistMono.variable
       )}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col relative">
+      <body className="relative flex min-h-full flex-col">
         <ThemeProvider>
           <Navbar />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

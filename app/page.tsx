@@ -12,26 +12,6 @@ export default async function Home() {
       <About />
       <Projects />
       <Contact />
-      <Footer />
     </main>
-  )
+  );
 }
-
-
-// "use client";
-
-// import { useEffect, useState } from "react";
-
-// export default function TestHydration() {
-//   const [status, setStatus] = useState("JavaScript not initialized");
-
-//   useEffect(() => {
-//     setStatus("JavaScript is working!");
-//   }, []);
-
-//   return (
-//     <div className="fixed bottom-5 left-5 z-[9999] rounded-lg bg-red-500 p-4 text-white">
-//       {status}
-//     </div>
-//   );
-// }
